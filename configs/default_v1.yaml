@@ -1,0 +1,67 @@
+schema_version: "1.0.0"
+
+visionx_belt:
+  host: "192.168.4.1"
+  port: 8766
+  calibration_path: "configs/visionx_calibration.json"
+  roll_sign: 1          # Verify once on your rigid plate: +1 or -1
+  axis_forward: [1, 0, 0]
+  axis_right: [0, 1, 0]
+  axis_up: [0, 0, 1]
+
+encoder:
+  model_path: "models/efficientnet_b0_embed_fp16.tflite"
+  manifest_path: "models/model_manifest.json"
+  input_size: [224, 224]
+  output_dim: 1280
+
+quality_gate:
+  max_packet_age_s: 1.0
+  min_brightness: 18.0
+  max_brightness: 245.0
+  min_contrast_std: 8.0
+  max_gyro_blur_rad_s: 1.6
+  enable_roll_leveling: true
+  max_roll_correct_deg: 30.0
+  pitch_warning_deg: 25.0
+
+imu_kinematics:
+  window_seconds: 0.5
+  walking_accel_std_on: 0.45
+  walking_accel_std_off: 0.28
+  walking_gyro_rms_on: 0.22
+  turn_angle_deg: 35.0
+  turnaround_angle_deg: 140.0
+  min_turn_duration_s: 0.35
+  gravity_alpha_still: 0.08
+
+memory_graph:
+  keyframe_similarity_threshold: 0.85
+  keyframe_yaw_delta_deg: 25.0
+  min_nodes_to_save: 3
+
+online_dtw:
+  history_frames: 8
+  local_radius_nodes: 10
+  max_advance_nodes: 3
+  stay_or_skip_penalty: 0.015
+  relocalize_gap_s: 1.5
+  relocalize_sim_floor: 0.52
+  warmup_frames: 3
+  turn_mismatch_weight: 0.25
+  turn_match_weight: 0.15
+  lookahead_min_nodes: 2
+  lookahead_max_nodes: 4
+
+decision_policy:
+  unknown_similarity_floor: 0.52
+  min_candidate_margin: 0.03
+  high_conf_similarity: 0.78
+  high_conf_margin: 0.08
+  off_route_streak: 3
+  state_hysteresis_ticks: 2
+  straight_cooldown_s: 10.0
+  prepare_cooldown_s: 4.0
+  turn_cooldown_s: 3.0
+  uncertain_cooldown_s: 4.0
+  tof_stop_distance_mm: 700

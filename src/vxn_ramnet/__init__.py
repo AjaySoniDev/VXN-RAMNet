@@ -1,21 +1,32 @@
-"""VXN-RAMNet camera-based visual route-memory research prototype.
+"""VXN-RAMNet v1.0 — Causal visual-inertial route-memory engine."""
 
-The package implements constrained offline route research. The presentation's
-Pi/Android object-detection test is team-reported and outside this source tree.
-Mobile route integration, IMU fusion and live route guidance remain unvalidated.
-"""
+from .contracts import (
+    ActionKind,
+    DirectionMode,
+    MotionState,
+    MotionSummary,
+    Priority,
+    QualityReport,
+    RouteStatus,
+    SensorPacket,
+    TurnEvent,
+    UserAction,
+)
+from .engine import VXNRamNet
 
-from .config.models import PipelineConfig
-from .core.version import __version__
-from .pipeline.runner import PipelineResult, VxnPipeline, run_pipeline
-from .recognition import RouteRecognizer, learn_route_memory
+__version__ = "1.0.0"
 
 __all__ = [
-    "PipelineConfig",
-    "PipelineResult",
-    "VxnPipeline",
-    "run_pipeline",
-    "RouteRecognizer",
-    "learn_route_memory",
+    "ActionKind",
+    "DirectionMode",
+    "MotionState",
+    "MotionSummary",
+    "Priority",
+    "QualityReport",
+    "RouteStatus",
+    "SensorPacket",
+    "TurnEvent",
+    "UserAction",
+    "VXNRamNet",
     "__version__",
 ]

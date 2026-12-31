@@ -1,0 +1,16 @@
+{
+  "model_name": "efficientnet_b0_embed_fp16",
+  "format": "litert_tflite",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "color_order": "RGB",
+  "preprocessing": "raw_0_255_float32_builtin_keras_rescaling",
+  "output_dim": 1280,
+  "l2_normalize_output": true,
+  "size_bytes": 8122344,
+  "sha256": "5f36fac06819c8a075a71b8363b3ec924d16f844d1a3e93a2c6e44eaded7ef2a"
+}

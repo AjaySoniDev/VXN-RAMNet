@@ -1,0 +1,21 @@
+{
+  "session_id": "a1b2c3d4",
+  "sequence": 42,
+  "pi_timestamp_ns": 123456789000,
+  "receiver_timestamp_ns": 123456810000,
+  "camera": {
+    "frame_id": 84,
+    "frame_extracted_ns": 123456700000,
+    "width": 640,
+    "height": 480
+  },
+  "imu_missing": 0,
+  "imu_read_errors": 0,
+  "camera_error": null,
+  "calibrated": false,
+  "imu_rows": [
+    [0, 123456780000, 0.02, -0.11, 9.79, 0.001, -0.004, 0.021]
+  ],
+  "tof_distance_mm": null,
+  "tof_status": null
+}

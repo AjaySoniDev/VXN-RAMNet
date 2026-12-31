@@ -1,0 +1,18 @@
+{
+  "action": "PREPARE_LEFT",
+  "spoken": "Left turn ahead",
+  "priority": "ROUTE",
+  "status": "ON_ROUTE",
+  "route_id": "corridor_01",
+  "direction_mode": "forward",
+  "matched_edge_id": "forward_0",
+  "matched_node_id": 12,
+  "progress_percent": 44,
+  "confidence_label": "HIGH",
+  "timestamp_ns": 123456789000,
+  "reason": "approaching_left_turn",
+  "should_speak": true,
+  "similarity": 0.8732,
+  "margin": 0.1421,
+  "latency_ms": 31.4
+}
